@@ -1,0 +1,30 @@
+RADHE RADHE LEDGER — SAFE SUPABASE CONNECTION
+
+WHAT THIS PACKAGE DOES
+- Keeps the existing website appearance, HTML layout, CSS, and ledger features.
+- Uses Supabase Auth for the existing password-only login screen.
+- Uses a separate ledger_documents JSONB record for live app changes and cross-device sync.
+- Reads the initial ledger from the five already-imported tables on first connection.
+- Does not delete, truncate, or rewrite the five imported tables. They remain intact as the verified migration baseline.
+- Uses version checks so a device detects changes made by another device.
+
+IMPORTANT SECURITY
+- Do not put a Supabase Secret/service_role key in this folder.
+- Only use the project's Publishable key in supabase-config.js.
+- Never send your key or password in chat.
+- Keep the old JSONBin website and backup until the new version has been fully tested.
+
+BEFORE USING
+1. Open supabase-config.js in Notepad.
+2. Replace PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE with the project's Publishable key from Supabase API Keys.
+3. Save the file.
+
+DATABASE SETUP
+1. In Supabase, open SQL Editor and create a new query.
+2. Open radhe-radhe-supabase-runtime.sql in Notepad.
+3. Copy all its contents into the SQL Editor and run it once.
+4. This SQL creates the separate live-document table and two RPC functions. It contains no DELETE, TRUNCATE, or DROP statements.
+5. Do not run the older runtime SQL from the previous ZIP.
+
+TESTING
+Test locally first. Confirm login, customer list, transaction display, add transaction, recycle-bin delete/restore, PDF, WhatsApp, logout, and second-device refresh before publishing to GitHub/Netlify.
